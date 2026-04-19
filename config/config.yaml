@@ -1,0 +1,14 @@
+database:
+  host: "db"
+  port: 5432
+  user: "postgres"
+  password: "1234"
+  name: "business"
+
+embedding_dim: 128
+lgn_layers: 3
+tag_weight: 0.3
+batch_size: 1024
+num_epochs: 20
+learning_rate: 0.001
+save_path: "./model"
