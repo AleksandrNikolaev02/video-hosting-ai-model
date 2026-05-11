@@ -16,8 +16,16 @@ class DBClient:
             password=db["password"],
             dbname=db["name"]
         )
+
+    def fetch_users(self):
+        """Возвращает список всех user_id из таблицы users."""
+        q = "SELECT id FROM users"
+        with self.conn.cursor() as cur:
+            cur.execute(q)
+            return [r[0] for r in cur.fetchall()]
+
     def fetch_likes(self):
-        # returns list of tuples (user_id, video_uuid)
+        """Возвращает список (user_id, video_uuid) для лайков."""
         q = """
         SELECT user_id, video_id
         FROM reactions
@@ -27,14 +35,24 @@ class DBClient:
             cur.execute(q)
             return cur.fetchall()
 
+    def fetch_views(self):
+        """Возвращает список (user_id, video_uuid) из таблицы просмотров."""
+        q = """
+        SELECT user_id, video_id
+        FROM viewings
+        """
+        with self.conn.cursor() as cur:
+            cur.execute(q)
+            return cur.fetchall()
+
     def fetch_videos(self):
+        """Возвращает список всех video_uuid из таблицы videos."""
         q = "SELECT filename FROM videos"
         with self.conn.cursor() as cur:
             cur.execute(q)
             return [r[0] for r in cur.fetchall()]
 
     def fetch_videos_tags(self):
-        # adjust join column names if needed
         q = "SELECT video_id, tag_id FROM videos_tags"
         with self.conn.cursor() as cur:
             cur.execute(q)
